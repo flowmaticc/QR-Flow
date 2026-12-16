@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 7 (API 24-25) no tiene iconos adaptativos: fondo y dibujo en una sola capa. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#101010"/>
+            
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_launcher_foreground"/>
+</layer-list>

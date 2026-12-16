@@ -16,17 +16,24 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.util.Locale
 
-/** Renders the QR-Flow screens on Android 10 (the Galaxy A7's version), in Spanish. */
+/**
+ * Renders the QR-Flow screens on Android 10 (the Galaxy A7's version), in Spanish, into
+ * build/qrflow-shots/. The website uses them; [QrFlowScreenshotEnTest] renders the English set
+ * shown to every other language.
+ */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [29], qualifiers = "es-rES-w411dp-h891dp-xxhdpi")
-class QrFlowScreenshotTest {
+open class QrFlowScreenshotTest {
+
+    protected open val languageTag = "es-ES"
+    protected open val outputDir = "build/qrflow-shots"
 
     private fun shot(name: String, content: @Composable () -> Unit) {
         val previous = Locale.getDefault()
-        Locale.setDefault(Locale.forLanguageTag("es-ES"))
+        Locale.setDefault(Locale.forLanguageTag(languageTag))
         try {
-            captureRoboImage("build/qrflow-shots/$name.png") {
+            captureRoboImage("$outputDir/$name.png") {
                 QRieuxTheme(darkTheme = false, dynamicColor = false) { content() }
             }
         } finally {
@@ -72,4 +79,11 @@ class QrFlowScreenshotTest {
     @Test fun privacyDialog() = shot("09-privacidad") {
         PrivacySettingsDialog(AndroidContext(ApplicationProvider.getApplicationContext()), onDismiss = {})
     }
+}
+
+/** The same screens in English, into build/qrflow-shots/en/. */
+@Config(sdk = [29], qualifiers = "en-rGB-w411dp-h891dp-xxhdpi")
+class QrFlowScreenshotEnTest : QrFlowScreenshotTest() {
+    override val languageTag = "en-GB"
+    override val outputDir = "build/qrflow-shots/en"
 }

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- QR-Flow: visor de cámara con las tres marcas de un QR. Misma estética que Garbillo
+     (fondo #101010, trazo lima #CAFF33). Zona segura del icono adaptativo: círculo de 66 dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Esquinas del visor -->
+    <path
+        android:strokeColor="#CAFF33"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M30,44V38a8,8 0,0 1,8 -8h6 M64,30h6a8,8 0,0 1,8 8v6
+            M78,64v6a8,8 0,0 1,-8 8h-6 M44,78h-6a8,8 0,0 1,-8 -8v-6" />
+
+    <!-- Marcas de posición del QR -->
+    <path
+        android:strokeColor="#CAFF33"
+        android:strokeWidth="2.4"
+        android:fillColor="#00000000"
+        android:pathData="M40.2,40.2h10v10h-10z M57.8,40.2h10v10h-10z M40.2,57.8h10v10h-10z" />
+    <path
+        android:fillColor="#CAFF33"
+        android:pathData="M43.4,43.4h3.6v3.6h-3.6z M61,43.4h3.6v3.6h-3.6z M43.4,61h3.6v3.6h-3.6z" />
+
+    <!-- Módulos sueltos -->
+    <path
+        android:fillColor="#CAFF33"
+        android:fillAlpha="0.75"
+        android:pathData="M57,57h3.4v3.4h-3.4z M65.6,57h3.4v3.4h-3.4z M57,65.6h3.4v3.4h-3.4z" />
+
+    <!-- El "grano" lima, como en Garbillo -->
+    <path
+        android:fillColor="#CAFF33"
+        android:pathData="M61,61h7v7h-7z" />
+</vector>

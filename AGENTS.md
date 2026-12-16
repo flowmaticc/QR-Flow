@@ -80,7 +80,13 @@ QR scanner app using Kotlin Multiplatform + Compose Multiplatform. Supports Andr
 
 ### Brand Color
 
-Primary: `#4A90D9` (blue) — defined in `ui/theme/Theme.kt`, used in app icon and UI.
+Primary: `#4A90D9` (blue) — defined in `ui/theme/Theme.kt`, used in the UI.
+
+App icon: same look as Garbillo — `#101010` background, lime `#CAFF33` line art (camera
+viewfinder + QR finder patterns). Source of truth is the vector
+`composeApp/src/androidMain/res/drawable/ic_launcher_foreground.xml`; `art/app-icon.svg` mirrors
+it and the PNGs (`app-icon.png`, `art/playstore-icon.png`, fastlane `icon.png`, iOS `AppIcon.png`)
+are rendered from that SVG.
 
 ### Tech Stack
 
